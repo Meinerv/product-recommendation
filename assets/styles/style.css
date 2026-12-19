@@ -1,0 +1,417 @@
+/* =====================================
+   VARIABLES
+===================================== */
+
+:root {
+    --control-height: 48px;
+    --control-radius: 10px;
+    --border-color: #e5e5e5;
+    --text-main: #202124;
+    --text-muted: #777777;
+    --page-bg: #ffffff;
+    --stroke: #dedede;
+}
+
+/* =====================================
+   GLOBAL STYLE
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+.stApp {
+    background-color: var(--page-bg);
+    color: var(--text-main);
+    font-family: "Arial", sans-serif;
+}
+
+.stApp .block-container {
+    max-width: 1250px;
+    padding-top: 3.5rem;      /* ruang untuk header bawaan Streamlit */
+    padding-bottom: 3rem;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.header-title {
+    font-size: 25px;
+    font-weight: 750;
+    color: var(--text-main);
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+}
+
+.header-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+/* Judul geser ke kiri */
+.stApp .st-key-header_row div[data-testid="stColumn"]:first-child,
+.stApp .st-key-header_row div[data-testid="column"]:first-child {
+    transform: translateX(-200px);
+}
+
+/* Selectbox geser ke kanan */
+.stApp .st-key-header_row div[data-testid="stColumn"]:last-child,
+.stApp .st-key-header_row div[data-testid="column"]:last-child {
+    transform: translateX(200px);
+}
+
+@media (max-width: 1400px) {
+    .stApp .st-key-header_row div[data-testid="stColumn"],
+    .stApp .st-key-header_row div[data-testid="column"] {
+        transform: none;
+    }
+}
+
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero-section {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+    padding-top: 80px;
+    padding-bottom: 36px;
+}
+
+.hero-title {
+    font-size: 43px;
+    font-weight: 750;
+    letter-spacing: -1.8px;
+    line-height: 1.15;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.hero-description {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   SEARCH BAR
+   (Streamlit membungkus <input> dengan
+   div[data-baseweb="input"], jadi border
+   & tinggi diatur di wrapper itu)
+===================================== */
+
+.stApp div[data-testid="stTextInput"] div[data-baseweb="input"] {
+    height: var(--control-height);
+    border: 1px solid #dedede;
+    border-radius: 12px;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.stApp div[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within {
+    border-color: #777777;
+    box-shadow: none;
+}
+
+.stApp div[data-testid="stTextInput"] input {
+    height: 100%;
+    border: none;
+    padding-left: 18px;
+    font-size: 14px;
+    background-color: transparent;
+}
+
+/* =====================================
+   SELECTBOX (Algorithm Mode)
+===================================== */
+
+.stApp div[data-baseweb="select"] > div {
+    min-height: var(--control-height);
+    border-radius: var(--control-radius);
+    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+    font-size: 14px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.stApp .stButton button {
+    height: var(--control-height);
+    min-height: var(--control-height);
+    padding: 0 10px;
+    border-radius: var(--control-radius);
+    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+    color: #333333;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+/* teks tombol tidak patah ke baris kedua */
+.stApp .stButton button p {
+    font-size: 13px;
+    white-space: nowrap;
+    margin: 0;
+}
+
+.stApp .stButton button:hover {
+    border-color: #222222;
+    color: #111111;
+    background-color: #f8f8f8;
+}
+
+/* Search button (target lewat key="search_btn") */
+.stApp .st-key-search_btn button {
+    background-color: #202124;
+    color: #ffffff;
+    border: 1px solid #202124;
+    font-weight: 600;
+}
+
+.stApp .st-key-search_btn button p {
+    font-size: 14px;
+}
+
+.stApp .st-key-search_btn button:hover {
+    background-color: #3a3a3a;
+    border-color: #3a3a3a;
+    color: #ffffff;
+}
+
+/* =====================================
+   CATEGORY
+===================================== */
+
+.category-heading {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #999999;
+    letter-spacing: 1px;
+    margin-top: 32px;
+    margin-bottom: 16px;
+}
+
+.selected-category {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 16px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer-text {
+    text-align: center;
+    color: #aaaaaa;
+    font-size: 12px;
+    margin-top: 100px;
+}
+
+/* =====================================
+   STREAMLIT CLEANUP
+===================================== */
+
+#MainMenu {
+    visibility: hidden;
+}
+
+footer {
+    visibility: hidden;
+}
+
+header[data-testid="stHeader"] {
+    background-color: transparent;
+}
+
+/* =====================================
+   SEMBUNYIKAN NAVIGASI BAWAAN MULTIPAGE
+===================================== */
+
+[data-testid="stSidebar"],
+[data-testid="stSidebarNav"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"] {
+    display: none;
+}
+
+/* =====================================
+   PAGE 2 : TOP BAR
+===================================== */
+
+.stApp a[data-testid="stPageLink-NavLink"] {
+    padding: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    background: transparent;
+}
+
+.stApp a[data-testid="stPageLink-NavLink"]:hover {
+    color: var(--text-main);
+    background: transparent;
+}
+
+.stApp div[data-testid="stButtonGroup"] button {
+    height: 40px;
+    padding: 0 18px;
+    background-color: #ffffff;
+    color: #333333;
+    border: 1px solid var(--stroke);
+    font-size: 13px;
+}
+
+.stApp button[data-testid="stBaseButton-segmented_controlActive"] {
+    background-color: #e8e8e8;
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.topbar-divider {
+    height: 1px;
+    background-color: #ececec;
+    margin: 6px 0 18px 0;
+}
+
+/* =====================================
+   PAGE 2 : FILTER
+===================================== */
+
+.filter-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.stApp .st-key-filter_card {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+    padding: 16px 14px;
+    min-height: 540px;
+    gap: 0.6rem;
+}
+
+.filter-section {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-top: 4px;
+}
+
+.rp-badge {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e8e8e8;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #555555;
+}
+
+.stApp .st-key-filter_card div[data-testid="stTextInput"] div[data-baseweb="input"] {
+    height: 40px;
+    border-radius: 6px;
+}
+
+.stApp .st-key-filter_card div[data-testid="stTextInput"] input {
+    padding-left: 12px;
+    font-size: 12px;
+}
+
+.stApp .st-key-filter_card div[data-testid="stCheckbox"] label p {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* =====================================
+   PAGE 2 : URUTKAN
+===================================== */
+
+.sort-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+    color: var(--text-main);
+}
+
+.stApp .st-key-sort_row div[data-baseweb="select"] > div {
+    min-height: 40px;
+    font-size: 13px;
+}
+
+/* =====================================
+   PAGE 2 : KARTU PRODUK
+===================================== */
+
+.product-card {
+    width: 100%;
+    margin-bottom: 36px;
+}
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #d9d9d9;
+    border-radius: 2px;
+}
+
+.product-info {
+    padding-top: 10px;
+}
+
+.product-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.product-price {
+    font-size: 13px;
+    color: var(--text-main);
+    margin-top: 2px;
+}
+
+.product-rating {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding-top: 40px;
+        padding-bottom: 24px;
+    }
+
+    .hero-title {
+        font-size: 30px;
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .footer-text {
+        margin-top: 60px;
+    }
+}
